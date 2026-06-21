@@ -1,0 +1,17 @@
+{
+  "name": "vc-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VC 盘问台 — 跟 20 位顶级 VC 的公开发言分身聊产品,看他们会怎么质疑、会不会感兴趣。",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "zod": "^3.23.8"
+  }
+}

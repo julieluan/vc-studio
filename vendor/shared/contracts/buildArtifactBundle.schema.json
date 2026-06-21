@@ -1,0 +1,51 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://dreamer.dev/contracts/buildArtifactBundle.schema.json",
+    "title": "BuildArtifactBundle",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "venture_id", "repo_url", "deploy_url", "infra_inventory",
+        "final_manifest", "credential_scope_handle", "gtm_seed", "portability_class"
+    ],
+    "properties": {
+        "venture_id": { "type": "string" },
+        "repo_url": { "type": "string" },
+        "deploy_url": { "type": "string" },
+        "infra_inventory": { "type": "object" },
+        "final_manifest": {
+            "type": "object",
+            "required": [
+                "vision", "target_user", "wedge_scope", "success_metric", "constraints",
+                "domain_facts", "do_not_build", "memory_refs", "tech_template",
+                "infra_topology", "portability_class"
+            ],
+            "properties": {
+                "vision": { "type": "string" },
+                "target_user": { "type": "string" },
+                "wedge_scope": { "type": "string" },
+                "success_metric": { "type": "string" },
+                "constraints": { "type": "array", "items": { "type": "string" } },
+                "domain_facts": { "type": "array", "items": { "type": "string" } },
+                "do_not_build": { "type": "array", "items": { "type": "string" } },
+                "memory_refs": { "type": "array", "items": { "type": "string" } },
+                "tech_template": { "type": "string" },
+                "infra_topology": { "type": "string" },
+                "portability_class": { "enum": ["portable", "platform_coupled", "custom"] }
+            }
+        },
+        "credential_scope_handle": { "type": "string" },
+        "gtm_seed": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["positioning", "wedge", "icp", "success_metric"],
+            "properties": {
+                "positioning": { "type": "string" },
+                "wedge": { "type": "string" },
+                "icp": { "type": "string" },
+                "success_metric": { "type": "string" }
+            }
+        },
+        "portability_class": { "type": "string" }
+    }
+}

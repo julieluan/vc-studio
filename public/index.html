@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盘问台 · dreamer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 左栏:名册 + 场景 -->
+  <aside class="side">
+    <header class="brand">
+      <h1>盘问台</h1>
+      <p class="sub">把分身拷到露馅为止 · 全程本机</p>
+    </header>
+
+    <section class="block">
+      <div class="label">档案名册</div>
+      <div id="roster" class="roster"></div>
+    </section>
+
+    <footer class="privacy">
+      档案在本地磁盘 · 基座是本机 claude CLI<br>本页不向任何服务器上传任何数据
+    </footer>
+  </aside>
+
+  <!-- 主区:盘问 -->
+  <main class="main">
+    <header class="bar">
+      <div class="who">
+        <span id="twinName">选一个档案开拷</span>
+        <span id="twinMeta" class="meta"></span>
+      </div>
+      <div class="actions">
+        <button id="btnLayers" title="看这个人是怎么被搭出来的——八层全展开">▤ 八层</button>
+        <button id="btnDisclose" title="这是谁/不是谁——诚实披露">ⓘ 披露</button>
+        <button id="btnReport" disabled title="盘完出收场报告——这个产品会不会被他/她接受 + 这份判定有多可信">▦ 收场报告</button>
+        <button id="btnExport" disabled>导出判定 JSON</button>
+      </div>
+    </header>
+
+    <div id="thread" class="thread">
+      <div class="empty">
+        <p>左边选档案 → 下面开拷。</p>
+        <p class="hint">每条回复自带:AI-tell 体检 · 触发器命中 · 本轮检索接地(判断层/知识层)。<br>
+        逐轮标「像 / 不像 / 分不清」,导出的就是闭环管线吃的 self_eval 数据。</p>
+      </div>
+    </div>
+
+    <div id="eventBar" class="eventbar">
+      <button id="eventToggle" title="注入一条新闻/事件，本场生效，不改档案">📰 注入事件</button>
+      <input id="eventInput" placeholder="贴一条新闻/事件，分身会用自己的三观反应（本场生效，不写回档案）" hidden>
+      <button id="eventClear" hidden title="清除事件">×</button>
+    </div>
+
+    <form id="composer" class="composer">
+      <select id="interlocutor" title="对面是谁——决定分身用哪档语气说话">
+        <option value="一个陌生推销员,想向你推销产品">▸ 对面：陌生推销员</option>
+        <option value="一位刨根问底的访谈者,对你的说法步步追问">▸ 对面：刨根访谈者</option>
+        <option value="你的老板/leader">▸ 对面：老板 / leader</option>
+        <option value="你的一个熟朋友">▸ 对面：熟朋友</option>
+        <option value="一个刚加上微信的陌生人">▸ 对面：陌生网友</option>
+      </select>
+      <input id="msg" placeholder="开拷……(Enter 发送)" autocomplete="off" disabled>
+      <button id="send" disabled>发</button>
+    </form>
+  </main>
+</div>
+
+<!-- 披露弹层 -->
+<dialog id="disclosure">
+  <h2>诚实披露</h2>
+  <div id="discBody"></div>
+  <form method="dialog"><button>知道了</button></form>
+</dialog>
+
+<!-- 收场报告 -->
+<dialog id="report" class="reportdlg">
+  <header class="rhead">
+    <h2>收场报告 · <span id="reportWho"></span></h2>
+    <button id="reportClose" class="rclose" type="button" title="关闭">×</button>
+  </header>
+  <div class="rbody">
+    <section class="rsec">
+      <div class="rh">产品接受度 · 这一个细分代表怎么看</div>
+      <div class="prodrow">
+        <input id="productInput" placeholder="一句话写清本场在盘的产品(留空则从对话里自动推断)">
+        <button id="btnGenAcc">生成判定</button>
+      </div>
+      <div id="accBody" class="accbody">
+        <p class="muted">填上产品(或留空让它从对话里推断)→ 生成判定。判定只用分身本场真说过的话,逐条配引语,不脑补。</p>
+      </div>
+    </section>
+    <section class="rsec">
+      <div class="rh">分身可信度 · 这份判定有多可信</div>
+      <div id="realBody" class="realbody"></div>
+    </section>
+    <footer class="rfoot">
+      <span class="muted">一个分身只代表一个细分。要大众级结论,得跑多个分身 / L2 合成人群。</span>
+      <button id="btnDlReport" disabled>保存到 dreamer/</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- 八层透视(右侧抽屉) -->
+<div id="scrim"></div>
+<aside id="drawer">
+  <header class="drawer-head">
+    <span id="layersTitle">八层人格</span>
+    <button id="drawerClose" title="关闭">×</button>
+  </header>
+  <div id="layersBody"></div>
+</aside>
+
+<script src="/app.js"></script>
+</body>
+</html>

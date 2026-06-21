@@ -1,0 +1,32 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://dreamer.dev/contracts/simDatasetExport.schema.json",
+    "title": "SimDatasetExportBatch",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["batch_ref", "deidentify_config_version", "consent_snapshot", "records"],
+    "properties": {
+        "batch_ref": { "type": "string" },
+        "deidentify_config_version": { "type": "string" },
+        "consent_snapshot": {
+            "type": "object",
+            "required": ["purpose", "granted"],
+            "properties": {
+                "purpose": { "const": "simulation_dataset" },
+                "granted": { "const": true }
+            }
+        },
+        "records": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["chunk_id", "text"],
+                "properties": {
+                    "chunk_id": { "type": "string" },
+                    "text": { "type": "string" }
+                }
+            }
+        }
+    }
+}
